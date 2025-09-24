@@ -1,0 +1,938 @@
+{
+  "name": "WSU Student Registration Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "filePath": "./student-database-schema.json",
+        "options": {}
+      },
+      "name": "Student Database",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,ac
+      "position": [
+        100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "filePath": "./module-database-schema.json",
+        "options": {}
+      },
+      "name": "Module Database",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        100,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "minutesInterval": 1,
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "registration"
+            }
+          ]
+        }
+      },
+      "name": "Registration Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "bursary"
+            }
+          ]
+        }
+      },
+      "name": "Bursary Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "residence"
+            }
+          ]
+        }
+      },
+      "name": "Residence Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "document"
+            }
+          ]
+        }
+      },
+      "name": "Document Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Welcome to WSU Student Registration Assistant! How can I help you today?\n\n1. Registration Information\n2. Bursary Applications\n3. Residence Applications\n4. Request Documents\n5. Calendar Integration\n\nReply with a number or type your query."
+      },
+      "name": "WhatsApp Welcome Message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Here's information about registration:\n\n- Registration for the new semester is open from January 15 to February 28\n- Available modules include: {{ $node[\"Module Database\"].json.modules.map(m => m.moduleCode + ': ' + m.moduleName).slice(0,3).join(\", \") }}\n- Required documents: ID, proof of residence, previous academic records\n\nWould you like to:\n1. Start registration process\n2. Check eligibility\n3. View registration fees"
+      },
+      "name": "Registration Info",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Here's information about bursaries:\n\n- Available bursaries: NSFAS, WSU Merit Bursary, Corporate Bursaries\n- Application deadlines: March 31, 2024\n- Eligibility: {{ $node[\"Student Database\"].json.students[0].financial.bursaryEligible ? 'You appear to be eligible based on your profile' : 'Please check your eligibility with our financial aid office' }}\n- Required documents: ID, household income proof, academic records\n\nWould you like to:\n1. Check eligibility\n2. Start application process\n3. Track existing application"
+      },
+      "name": "Bursary Info",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Here's information about residence applications:\n\n- Available residences: Nelson Mandela Hall, Winnie Madikizela Hall, OR Tambo Hall\n- Application deadline: February 15, 2024\n- Current status: {{ $node[\"Student Database\"].json.students[0].residence.status }}\n\nWould you like to:\n1. Check availability\n2. Start application process\n3. View residence facilities"
+      },
+      "name": "Residence Info",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Here are the documents you can request:\n\n1. Proof of Registration\n2. Fee Statement (Current balance: R{{ $node[\"Student Database\"].json.students[0].financial.outstandingBalance }})\n3. Academic Transcript ({{ $node[\"Student Database\"].json.students[0].academic.enrolledModules.length }} modules)\n4. Timetable for {{ $node[\"Module Database\"].json.modules.slice(0,3).map(m => m.moduleCode).join(\", \") }}\n\nReply with the number of the document you need."
+      },
+      "name": "Document Options",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDENT_API_URL }}/api/students/verify",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            },
+            {
+              "name": "idNumber",
+              "value": "={{ $json.idNumber }}"
+            }
+          ]
+        }
+      },
+      "name": "Verify Student",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DOCUMENT_API_URL }}/generate",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "documentType",
+              "value": "={{ $json.documentType }}"
+            },
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            }
+          ]
+        }
+      },
+      "name": "Generate Document",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "media",
+        "mediaType": "document",
+        "document": "={{ $json.documentUrl }}",
+        "caption": "Here is your requested {{ $json.documentType }}. Please keep it safe for your records."
+      },
+      "name": "Send Document",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CALENDAR_API_URL }}/sync",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            },
+            {
+              "name": "calendarType",
+              "value": "={{ $json.calendarType }}"
+            }
+          ]
+        }
+      },
+      "name": "Calendar Sync",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "calendar"
+            }
+          ]
+        }
+      },
+      "name": "Calendar Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "I can sync your academic calendar with:\n\n1. Google Calendar\n2. Outlook Calendar\n3. Apple Calendar\n\nWhich one would you like to use?"
+      },
+      "name": "Calendar Options",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Your calendar has been successfully synchronized. You will now receive updates and reminders for all your academic events."
+      },
+      "name": "Calendar Confirmation",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NLP_API_URL }}/analyze",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.body }}"
+            }
+          ]
+        }
+      },
+      "name": "NLP Analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        450,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "webhook",
+        "webhookDescription": "WhatsApp Incoming Messages",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "responseData": "noData"
+      },
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PAYMENT_API_URL }}/process",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            },
+            {
+              "name": "amount",
+              "value": "={{ $json.amount }}"
+            },
+            {
+              "name": "paymentType",
+              "value": "={{ $json.paymentType }}"
+            }
+          ]
+        }
+      },
+      "name": "Process Payment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Your payment of {{ $json.currency }} {{ $json.amount }} for {{ $json.paymentType }} has been processed successfully. Reference number: {{ $json.referenceNumber }}"
+      },
+      "name": "Payment Confirmation",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.RESIDENCE_API_URL }}/apply",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            },
+            {
+              "name": "residencePreference",
+              "value": "={{ $json.residencePreference }}"
+            }
+          ]
+        }
+      },
+      "name": "Process Residence Application",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "Your residence application for {{ $json.residenceName }} has been submitted successfully. Application reference: {{ $json.applicationReference }}"
+      },
+      "name": "Residence Confirmation",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body }}",
+              "operation": "contains",
+              "value2": "payment"
+            }
+          ]
+        }
+      },
+      "name": "Payment Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.from }}",
+        "messageType": "text",
+        "text": "You can make the following payments:\n\n1. Registration Fee: {{ $json.registrationFee }}\n2. Tuition Fee: {{ $json.tuitionFee }}\n3. Residence Fee: {{ $json.residenceFee }}\n\nWhich payment would you like to make?"
+      },
+      "name": "Payment Options",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        850,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.NOTIFICATION_API_URL }}/pending",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "registration"
+            }
+          ]
+        }
+      },
+      "name": "Get Registration Notifications",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        450,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "resource": "chat",
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "to": "={{ $json.phoneNumber }}",
+        "messageType": "text",
+        "text": "IMPORTANT REMINDER: Registration for the {{ $json.semester }} semester closes on {{ $json.registrationDeadline }}. Please complete your registration to secure your place."
+      },
+      "name": "Send Registration Reminder",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        650,
+        1500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ANALYTICS_API_URL }}/log",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "studentNumber",
+              "value": "={{ $json.studentNumber }}"
+            },
+            {
+              "name": "action",
+              "value": "={{ $json.action }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ $now.toISOString() }}"
+            }
+          ]
+        }
+      },
+      "name": "Log Analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1450,
+        700
+      ]
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Welcome Message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "NLP Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NLP Analysis": {
+      "main": [
+        [
+          {
+            "node": "Registration Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registration Intent": {
+      "main": [
+        [
+          {
+            "node": "Registration Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bursary Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bursary Intent": {
+      "main": [
+        [
+          {
+            "node": "Bursary Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Residence Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Residence Intent": {
+      "main": [
+        [
+          {
+            "node": "Residence Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Document Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Intent": {
+      "main": [
+        [
+          {
+            "node": "Document Options",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Calendar Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar Intent": {
+      "main": [
+        [
+          {
+            "node": "Calendar Options",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Payment Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registration Info": {
+      "main": [
+        [
+          {
+            "node": "Verify Student",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Options": {
+      "main": [
+        [
+          {
+            "node": "Generate Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Document": {
+      "main": [
+        [
+          {
+            "node": "Send Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar Options": {
+      "main": [
+        [
+          {
+            "node": "Calendar Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar Sync": {
+      "main": [
+        [
+          {
+            "node": "Calendar Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Registration Notifications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Registration Notifications": {
+      "main": [
+        [
+          {
+            "node": "Send Registration Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payment Intent": {
+      "main": [
+        [
+          {
+            "node": "Payment Options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payment Options": {
+      "main": [
+        [
+          {
+            "node": "Process Payment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Payment": {
+      "main": [
+        [
+          {
+            "node": "Payment Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bursary Info": {
+      "main": [
+        [
+          {
+            "node": "Process Payment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Residence Info": {
+      "main": [
+        [
+          {
+            "node": "Process Residence Application",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Residence Application": {
+      "main": [
+        [
+          {
+            "node": "Residence Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Student": {
+      "main": [
+        [
+          {
+            "node": "Log Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Document": {
+      "main": [
+        [
+          {
+            "node": "Log Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payment Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Log Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Residence Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Log Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Log Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

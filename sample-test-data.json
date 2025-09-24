@@ -1,0 +1,44 @@
+{
+  "testCases": [
+    {
+      "name": "Registration Query",
+      "input": {
+        "from": "27123456789",
+        "body": "I want to register for classes"
+      },
+      "expectedResponse": "registration information"
+    },
+    {
+      "name": "Bursary Query",
+      "input": {
+        "from": "27123456789",
+        "body": "How do I apply for a bursary?"
+      },
+      "expectedResponse": "bursary information"
+    },
+    {
+      "name": "Residence Query",
+      "input": {
+        "from": "27123456789",
+        "body": "I need residence accommodation"
+      },
+      "expectedResponse": "residence information"
+    },
+    {
+      "name": "Document Request",
+      "input": {
+        "from": "27123456789",
+        "body": "I need my academic transcript"
+      },
+      "expectedResponse": "document options"
+    },
+    {
+      "name": "Student Verification",
+      "input": {
+        "studentId": "WSU2023001",
+        "idNumber": "9901015012087"
+      },
+      "expectedResponse": "verified student data"
+    }
+  ]
+}

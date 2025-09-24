@@ -1,0 +1,269 @@
+{
+  "modules": [
+    {
+      "moduleCode": "CSC1401",
+      "moduleName": "Introduction to Programming",
+      "faculty": "Science and Engineering",
+      "department": "Computer Science",
+      "credits": 15,
+      "level": 1,
+      "semester": 1,
+      "prerequisites": [],
+      "description": "Introduction to programming concepts, problem-solving techniques, and algorithm development using a high-level programming language.",
+      "learningOutcomes": [
+        "Understand basic programming concepts",
+        "Develop simple algorithms",
+        "Implement programs using a high-level language",
+        "Debug and test programs"
+      ],
+      "assessmentMethods": {
+        "assignments": 30,
+        "practicals": 20,
+        "exams": 50
+      },
+      "lecturers": [
+        {
+          "name": "Dr. James Wilson",
+          "email": "j.wilson@wsu.ac.za",
+          "office": "Computer Science Building, Room 205"
+        }
+      ],
+      "schedule": {
+        "lectures": [
+          {
+            "day": "Monday",
+            "time": "09:00-11:00",
+            "venue": "CS Lab 1"
+          },
+          {
+            "day": "Wednesday",
+            "time": "14:00-16:00",
+            "venue": "CS Lab 1"
+          }
+        ],
+        "practicals": [
+          {
+            "day": "Friday",
+            "time": "09:00-12:00",
+            "venue": "CS Lab 2"
+          }
+        ]
+      },
+      "capacity": 120,
+      "enrolledStudents": 98
+    },
+    {
+      "moduleCode": "CSC1402",
+      "moduleName": "Data Structures",
+      "faculty": "Science and Engineering",
+      "department": "Computer Science",
+      "credits": 15,
+      "level": 1,
+      "semester": 2,
+      "prerequisites": ["CSC1401"],
+      "description": "Study of fundamental data structures and their applications, including arrays, linked lists, stacks, queues, trees, and graphs.",
+      "learningOutcomes": [
+        "Understand various data structures",
+        "Analyze algorithm efficiency",
+        "Implement data structures in a programming language",
+        "Apply appropriate data structures to solve problems"
+      ],
+      "assessmentMethods": {
+        "assignments": 30,
+        "practicals": 20,
+        "exams": 50
+      },
+      "lecturers": [
+        {
+          "name": "Dr. Sarah Johnson",
+          "email": "s.johnson@wsu.ac.za",
+          "office": "Computer Science Building, Room 210"
+        }
+      ],
+      "schedule": {
+        "lectures": [
+          {
+            "day": "Tuesday",
+            "time": "09:00-11:00",
+            "venue": "CS Lab 1"
+          },
+          {
+            "day": "Thursday",
+            "time": "14:00-16:00",
+            "venue": "CS Lab 1"
+          }
+        ],
+        "practicals": [
+          {
+            "day": "Friday",
+            "time": "13:00-16:00",
+            "venue": "CS Lab 2"
+          }
+        ]
+      },
+      "capacity": 120,
+      "enrolledStudents": 95
+    },
+    {
+      "moduleCode": "CSC2401",
+      "moduleName": "Object-Oriented Programming",
+      "faculty": "Science and Engineering",
+      "department": "Computer Science",
+      "credits": 15,
+      "level": 2,
+      "semester": 1,
+      "prerequisites": ["CSC1402"],
+      "description": "Principles of object-oriented programming, including classes, objects, inheritance, polymorphism, and encapsulation.",
+      "learningOutcomes": [
+        "Apply object-oriented design principles",
+        "Develop programs using OOP concepts",
+        "Understand inheritance and polymorphism",
+        "Create reusable software components"
+      ],
+      "assessmentMethods": {
+        "assignments": 30,
+        "practicals": 20,
+        "exams": 50
+      },
+      "lecturers": [
+        {
+          "name": "Prof. David Mkhize",
+          "email": "d.mkhize@wsu.ac.za",
+          "office": "Computer Science Building, Room 215"
+        }
+      ],
+      "schedule": {
+        "lectures": [
+          {
+            "day": "Monday",
+            "time": "11:00-13:00",
+            "venue": "CS Lab 3"
+          },
+          {
+            "day": "Wednesday",
+            "time": "09:00-11:00",
+            "venue": "CS Lab 3"
+          }
+        ],
+        "practicals": [
+          {
+            "day": "Thursday",
+            "time": "09:00-12:00",
+            "venue": "CS Lab 4"
+          }
+        ]
+      },
+      "capacity": 100,
+      "enrolledStudents": 85
+    },
+    {
+      "moduleCode": "NUR1401",
+      "moduleName": "Fundamentals of Nursing",
+      "faculty": "Health Sciences",
+      "department": "Nursing",
+      "credits": 20,
+      "level": 1,
+      "semester": 1,
+      "prerequisites": [],
+      "description": "Introduction to the fundamental principles and practices of nursing care.",
+      "learningOutcomes": [
+        "Understand basic nursing concepts",
+        "Demonstrate basic nursing skills",
+        "Apply nursing ethics in practice",
+        "Communicate effectively with patients"
+      ],
+      "assessmentMethods": {
+        "assignments": 20,
+        "practicals": 40,
+        "exams": 40
+      },
+      "lecturers": [
+        {
+          "name": "Dr. Nomsa Dlamini",
+          "email": "n.dlamini@wsu.ac.za",
+          "office": "Health Sciences Building, Room 105"
+        }
+      ],
+      "schedule": {
+        "lectures": [
+          {
+            "day": "Monday",
+            "time": "08:00-10:00",
+            "venue": "Nursing Lecture Hall 1"
+          },
+          {
+            "day": "Wednesday",
+            "time": "08:00-10:00",
+            "venue": "Nursing Lecture Hall 1"
+          }
+        ],
+        "practicals": [
+          {
+            "day": "Tuesday",
+            "time": "08:00-12:00",
+            "venue": "Nursing Skills Lab"
+          },
+          {
+            "day": "Thursday",
+            "time": "08:00-12:00",
+            "venue": "Nursing Skills Lab"
+          }
+        ]
+      },
+      "capacity": 80,
+      "enrolledStudents": 75
+    },
+    {
+      "moduleCode": "BUS3401",
+      "moduleName": "Strategic Management",
+      "faculty": "Commerce and Administration",
+      "department": "Business Management",
+      "credits": 20,
+      "level": 3,
+      "semester": 1,
+      "prerequisites": ["BUS2401", "BUS2402"],
+      "description": "Advanced study of strategic management concepts, tools, and techniques for organizational success.",
+      "learningOutcomes": [
+        "Analyze business environments",
+        "Formulate corporate strategies",
+        "Evaluate strategic alternatives",
+        "Implement strategic plans"
+      ],
+      "assessmentMethods": {
+        "assignments": 30,
+        "case studies": 30,
+        "exams": 40
+      },
+      "lecturers": [
+        {
+          "name": "Prof. Thabo Molefe",
+          "email": "t.molefe@wsu.ac.za",
+          "office": "Commerce Building, Room 310"
+        }
+      ],
+      "schedule": {
+        "lectures": [
+          {
+            "day": "Monday",
+            "time": "10:00-12:00",
+            "venue": "Commerce Lecture Hall 2"
+          },
+          {
+            "day": "Wednesday",
+            "time": "10:00-12:00",
+            "venue": "Commerce Lecture Hall 2"
+          }
+        ],
+        "tutorials": [
+          {
+            "day": "Friday",
+            "time": "10:00-12:00",
+            "venue": "Commerce Tutorial Room 3"
+          }
+        ]
+      },
+      "capacity": 90,
+      "enrolledStudents": 85
+    }
+  ]
+}

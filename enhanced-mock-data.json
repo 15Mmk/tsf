@@ -1,0 +1,116 @@
+{
+  "students": [
+    {
+      "id": "S12345678",
+      "firstName": "Thabo",
+      "lastName": "Mkhize",
+      "email": "thabo.mkhize@student.wsu.ac.za",
+      "phone": "0731234567",
+      "academic": {
+        "program": "BSc Computer Science",
+        "year": 3,
+        "enrolledModules": ["CSC3101", "CSC3102", "MAT3101", "STA2101"],
+        "gpa": 75.6
+      },
+      "financial": {
+        "outstandingBalance": 5200.00,
+        "bursaryStatus": "Approved",
+        "bursaryName": "NSFAS"
+      },
+      "residence": {
+        "status": "On-campus",
+        "building": "Nelson Mandela Residence",
+        "roomNumber": "B204"
+      }
+    },
+    {
+      "id": "S23456789",
+      "firstName": "Nomsa",
+      "lastName": "Dlamini",
+      "email": "nomsa.dlamini@student.wsu.ac.za",
+      "phone": "0827654321",
+      "academic": {
+        "program": "BCom Accounting",
+        "year": 2,
+        "enrolledModules": ["ACC2101", "ECO2101", "BUS2101", "LAW2101"],
+        "gpa": 68.3
+      },
+      "financial": {
+        "outstandingBalance": 12500.00,
+        "bursaryStatus": "Pending",
+        "bursaryName": "Funza Lushaka"
+      },
+      "residence": {
+        "status": "Off-campus"
+      }
+    },
+    {
+      "id": "S34567890",
+      "firstName": "Sipho",
+      "lastName": "Ndlovu",
+      "email": "sipho.ndlovu@student.wsu.ac.za",
+      "phone": "0631234567",
+      "academic": {
+        "program": "BEd Foundation Phase",
+        "year": 4,
+        "enrolledModules": ["EDU4101", "EDU4102", "EDU4103", "EDU4104"],
+        "gpa": 72.1
+      },
+      "financial": {
+        "outstandingBalance": 0.00,
+        "bursaryStatus": "Approved",
+        "bursaryName": "Funza Lushaka"
+      },
+      "residence": {
+        "status": "On-campus",
+        "building": "OR Tambo Residence",
+        "roomNumber": "A105"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "code": "CSC3101",
+      "name": "Advanced Programming",
+      "credits": 15,
+      "schedule": {
+        "lectures": [
+          {"day": "Monday", "time": "09:00-11:00"},
+          {"day": "Wednesday", "time": "14:00-16:00"}
+        ]
+      }
+    },
+    {
+      "code": "CSC3102",
+      "name": "Database Systems",
+      "credits": 15,
+      "schedule": {
+        "lectures": [
+          {"day": "Tuesday", "time": "09:00-11:00"},
+          {"day": "Thursday", "time": "14:00-16:00"}
+        ]
+      }
+    },
+    {
+      "code": "ACC2101",
+      "name": "Financial Accounting II",
+      "credits": 15,
+      "schedule": {
+        "lectures": [
+          {"day": "Monday", "time": "08:00-10:00"},
+          {"day": "Wednesday", "time": "11:00-13:00"}
+        ]
+      }
+    }
+  ],
+  "intents": {
+    "greeting": ["hi", "hello", "hey", "greetings"],
+    "registration": ["register", "registration", "enroll"],
+    "bursary": ["bursary", "financial aid", "funding", "nsfas"],
+    "residence": ["residence", "accommodation", "housing", "dorm"],
+    "documents": ["documents", "academic record", "transcript"],
+    "calendar": ["calendar", "dates", "timetable"],
+    "payment": ["payment", "fees", "tuition", "balance"],
+    "authentication": ["login", "student number", "id", "verify"]
+  }
+}

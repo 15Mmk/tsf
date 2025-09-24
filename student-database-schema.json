@@ -1,0 +1,207 @@
+{
+  "students": [
+    {
+      "studentNumber": "2023001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "idNumber": "9901015012087",
+      "contactNumber": "0731234567",
+      "email": "john.doe@student.wsu.ac.za",
+      "address": {
+        "street": "123 Main Street",
+        "city": "Mthatha",
+        "province": "Eastern Cape",
+        "postalCode": "5100"
+      },
+      "enrollmentStatus": "Active",
+      "registrationStatus": "Registered",
+      "faculty": "Science and Engineering",
+      "department": "Computer Science",
+      "program": "BSc Computer Science",
+      "yearOfStudy": 2,
+      "financialStatus": {
+        "outstandingBalance": 5000,
+        "bursaryStatus": "NSFAS Approved",
+        "paymentHistory": [
+          {
+            "date": "2023-01-15",
+            "amount": 15000,
+            "description": "Registration Fee",
+            "referenceNumber": "PAY123456"
+          },
+          {
+            "date": "2023-03-10",
+            "amount": 25000,
+            "description": "Tuition Fee - Semester 1",
+            "referenceNumber": "PAY234567"
+          }
+        ]
+      },
+      "academicRecord": {
+        "gpa": 68.5,
+        "completedCredits": 120,
+        "currentModules": [
+          "CSC2401",
+          "CSC2402",
+          "MAT2401",
+          "STA2401"
+        ],
+        "previousResults": [
+          {
+            "moduleCode": "CSC1401",
+            "moduleName": "Introduction to Programming",
+            "semester": "1",
+            "year": "2022",
+            "grade": 75
+          },
+          {
+            "moduleCode": "CSC1402",
+            "moduleName": "Data Structures",
+            "semester": "2",
+            "year": "2022",
+            "grade": 68
+          },
+          {
+            "moduleCode": "MAT1401",
+            "moduleName": "Mathematics I",
+            "semester": "1",
+            "year": "2022",
+            "grade": 65
+          }
+        ]
+      },
+      "residenceInfo": {
+        "residenceName": "Nelson Mandela Residence",
+        "roomNumber": "B204",
+        "residenceStatus": "Allocated",
+        "mealPlan": "Full Board"
+      }
+    },
+    {
+      "studentNumber": "2023002",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "idNumber": "0001025012088",
+      "contactNumber": "0827654321",
+      "email": "jane.smith@student.wsu.ac.za",
+      "address": {
+        "street": "456 Oak Avenue",
+        "city": "East London",
+        "province": "Eastern Cape",
+        "postalCode": "5200"
+      },
+      "enrollmentStatus": "Active",
+      "registrationStatus": "Pending",
+      "faculty": "Health Sciences",
+      "department": "Nursing",
+      "program": "Bachelor of Nursing",
+      "yearOfStudy": 1,
+      "financialStatus": {
+        "outstandingBalance": 12000,
+        "bursaryStatus": "Application Pending",
+        "paymentHistory": [
+          {
+            "date": "2023-01-20",
+            "amount": 8000,
+            "description": "Registration Fee",
+            "referenceNumber": "PAY345678"
+          }
+        ]
+      },
+      "academicRecord": {
+        "gpa": 0,
+        "completedCredits": 0,
+        "currentModules": [
+          "NUR1401",
+          "NUR1402",
+          "BIO1401",
+          "PSY1401"
+        ],
+        "previousResults": []
+      },
+      "residenceInfo": {
+        "residenceName": "",
+        "roomNumber": "",
+        "residenceStatus": "Application Pending",
+        "mealPlan": ""
+      }
+    },
+    {
+      "studentNumber": "2022015",
+      "firstName": "Sipho",
+      "lastName": "Nkosi",
+      "idNumber": "9805125012089",
+      "contactNumber": "0631234567",
+      "email": "sipho.nkosi@student.wsu.ac.za",
+      "address": {
+        "street": "789 Govan Mbeki Avenue",
+        "city": "Butterworth",
+        "province": "Eastern Cape",
+        "postalCode": "4960"
+      },
+      "enrollmentStatus": "Active",
+      "registrationStatus": "Registered",
+      "faculty": "Commerce and Administration",
+      "department": "Business Management",
+      "program": "BCom Business Management",
+      "yearOfStudy": 3,
+      "financialStatus": {
+        "outstandingBalance": 0,
+        "bursaryStatus": "Corporate Bursary",
+        "paymentHistory": [
+          {
+            "date": "2023-01-10",
+            "amount": 15000,
+            "description": "Registration Fee",
+            "referenceNumber": "PAY456789"
+          },
+          {
+            "date": "2023-02-15",
+            "amount": 35000,
+            "description": "Tuition Fee - Full Year",
+            "referenceNumber": "PAY567890"
+          }
+        ]
+      },
+      "academicRecord": {
+        "gpa": 72.3,
+        "completedCredits": 240,
+        "currentModules": [
+          "BUS3401",
+          "BUS3402",
+          "ECO3401",
+          "MAN3401"
+        ],
+        "previousResults": [
+          {
+            "moduleCode": "BUS2401",
+            "moduleName": "Business Management II",
+            "semester": "1",
+            "year": "2022",
+            "grade": 75
+          },
+          {
+            "moduleCode": "BUS2402",
+            "moduleName": "Marketing Management",
+            "semester": "2",
+            "year": "2022",
+            "grade": 68
+          },
+          {
+            "moduleCode": "ECO2401",
+            "moduleName": "Economics II",
+            "semester": "1",
+            "year": "2022",
+            "grade": 70
+          }
+        ]
+      },
+      "residenceInfo": {
+        "residenceName": "OR Tambo Residence",
+        "roomNumber": "A105",
+        "residenceStatus": "Allocated",
+        "mealPlan": "Weekday Meals"
+      }
+    }
+  ]
+}
